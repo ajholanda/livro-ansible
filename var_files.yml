@@ -1,0 +1,10 @@
+---
+- name: Exibe a porta da aplicação
+  hosts: webservers
+  vars_files:
+    - vars/app.yml
+
+  tasks:
+    - name: Exibe a porta configurada
+      ansible.builtin.debug:
+        var: app_port
