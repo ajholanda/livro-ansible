@@ -598,6 +598,16 @@ Define uma variável global na linha de comando com `--extra-vars`:
 ansible-playbook vars.yml --extra-vars "groupname=webdev" --tags group
 ```
 
+#### Variáveis de play
+
+Carrega um arquivo de variáveis utilizando a palavra-chave `var_files`:
+
+```bash
+$ ansible-playbook var_files.yml
+```
+
+#### Variáveis de host
+
 Demonstra variáveis de host (`host_vars`) e de grupo (`group_vars`):
 
 ```bash
