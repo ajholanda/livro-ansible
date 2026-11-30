@@ -1,4 +1,5 @@
 ---
+# As chaves públicas a seguir são meramente ilustrativas.
 - name: Configura usuários e suas chaves SSH
   hosts: localhost
   become: true
