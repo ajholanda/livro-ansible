@@ -558,16 +558,21 @@ ansible-playbook idempot.yml --check --diff
 ## Capítulo 4 — Variáveis
 
 ### Variáveis especiais
+
+#### Variáveis de conexão
+
 Lista os plugins de conexão disponíveis:
 
 ```bash
 ansible-doc -t connection -l
 ```
 
+#### Fatos
+
 Coleta os fatos (_facts_) de um host (módulo `setup`):
 
 ```bash
-ansible web.example.net -m setup
+ansible web.example.net -m ansible.builtin.setup
 ```
 
 Executa playbooks com tarefas condicionadas à família do sistema operacional (variável `ansible_facts['os_family']`):
@@ -577,6 +582,7 @@ ansible-playbook webservers-Debian.yml
 ansible-playbook webservers-distro.yml
 ```
 
+##### Cache de fatos
 
 Lista os plugins de cache de fatos disponíveis:
 
@@ -588,9 +594,16 @@ Define, por variável de ambiente, o plugin de cache de fatos a ser usado:
 
 ```bash
 export ANSIBLE_CACHE_PLUGIN=jsonfile
+export ANSIBLE_CACHE_PLUGIN_CONNECTION="$HOME/.ansible/facts"
+
+# Desfaz as atribuições.
+unset ANSIBLE_CACHE_PLUGIN
+unset ANSIBLE_CACHE_PLUGIN_CONNECTION
 ```
 
 ### Variáveis definidas pelo usuário
+
+#### Variáveis globais
 
 Define uma variável global na linha de comando com `--extra-vars`:
 
@@ -608,18 +621,29 @@ $ ansible-playbook var_files.yml
 
 #### Variáveis de host
 
-Demonstra variáveis de host (`host_vars`) e de grupo (`group_vars`):
+Demonstra variáveis de host (`host_vars`):
 
 ```bash
 ansible-playbook host_vars.yml
-ansible-playbook all-group_vars.yml
 ```
+
+#### Variáveis de grupo
+
+Demonstra o uso do diretório `groupo_vars`.
+
+```
+ansible-playbook group_vars.yml
+```
+
+#### Registro de resultados com register
 
 Demonstra a utilização de `register` para armazenar o resultado de uma execução:
 
 ```bash
 ansible-playbook register.yml
 ```
+
+#### Criação de variáveis com set_fact
 
 Demonstra o módulo `set_fact`:
 
@@ -629,12 +653,15 @@ ansible-playbook set_fact.yml
 
 ### Estruturas de dados e de repetição
 
+#### Lista simples
+
 Como percorrer uma lista simples:
 
 ```bash
 ansible-playbook vars.yml --tags users_list
 ```
 
+#### Dicionário
 
 Como percorrer uma lista de dicionários:
 
@@ -642,17 +669,25 @@ Como percorrer uma lista de dicionários:
 ansible-playbook vars.yml --tags users_dict
 ```
 
+#### Subelementos
+
 O filtro `subelements` é utilizado para transformar uma estrutura hierárquica em uma sequência de pares.
 
 ```
 ansible-playbook subelems.yml
 ```
 
+#### Produto cartesiano
+
 O filtro `product` é utilizado para criar os subdiretórios `conf`, `logs` e `data` para cada um dos serviços `web` e `api`:
 
 ```bash
 ansible-playbook product.yml
 ```
+
+#### Controle do laço de repetição
+
+##### Renomeação da variável de iteração
 
 Mostra o conflito com o laço de repetição externo e sua resolução por meio do `loop_control.loop_var`:
 
@@ -661,12 +696,31 @@ ansible-playbook loop.yml --tags conflito    # conflito da variável item
 ansible-playbook loop.yml --tags controle    # resolução com loop_var
 ```
 
-Demonstra o uso de `loop_control.{loop_var, index, label}` e a combinação dos três parâmetros:
+Percorre uma lista de dicionários:
 
 ```bash
-ansible-playbook loop.yml --tags users       # laço sobre lista de dicionários
-ansible-playbook loop.yml --tags index       # índice do item com index_var
+ansible-playbook loop.yml --tags users
+```
+
+##### Índices
+
+Exibe o índice de cada item:
+
+```bash
+ansible-playbook loop.yml --tags index
+```
+
+##### Rótulos
+
+Altera o rótulo da cada iteração:
+
+```bash
 ansible-playbook loop.yml --tags label       # rótulo simplificado com label
+```
+
+Demonstra a combinação dos três parâmetros:
+
+```bash
 ansible-playbook loop.yml --tags combined    # combinação dos parâmetros
 ```
 
