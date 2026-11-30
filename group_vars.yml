@@ -3,7 +3,7 @@
   tasks:
     - name: Agenda o desligamento dos computadores
       ansible.builtin.cron:
-        name: "desliga todo dia 22:30h"
+        name: "desligamento agendado"
         minute: "{{ cron.shutdown.minute }}"
         hour: "{{ cron.shutdown.hour }}"
         weekday: "{{ cron.shutdown.weekday }}"
