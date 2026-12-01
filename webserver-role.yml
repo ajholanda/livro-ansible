@@ -10,6 +10,7 @@
 
 - name: Administra servidores web
   hosts: webservers
+  tags: webserver
 
   roles:
     - webserver
