@@ -1,12 +1,12 @@
 ---
 - name: Administra servidores web (Debian)
+  tags:
+    - webserver_debian
+    - never
   hosts: web.example.net
 
   roles:
     - webserver_debian
-  tags:
-    - webserver_debian
-    - never
 
 - name: Administra servidores web
   hosts: webservers
