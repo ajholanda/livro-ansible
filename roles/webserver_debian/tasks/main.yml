@@ -4,12 +4,14 @@
     update_cache: true
     name: apache2
     state: present
+  tags: webserver_debian
 
 - name: Habilita e inicia o apache2
   ansible.builtin.service:
     name: apache2
     enabled: true
     state: started
+  tags: webserver_debian
 
 - name: Copia a página teste
   ansible.builtin.copy:
@@ -18,6 +20,7 @@
     owner: www-data
     group: www-data
     mode: "0644"
+  tags: webserver_debian
 
 - name: Copia o arquivo de configuração
   ansible.builtin.template:
@@ -27,6 +30,7 @@
     group: root
     mode: "0644"
   notify: Restart apache2
+  tags: webserver_debian
 
 - name: Ativa a configuração do site via link simbólico
   ansible.builtin.file:
@@ -34,3 +38,4 @@
     dest: /etc/apache2/sites-enabled/site.conf
     state: link
   notify: Restart apache2
+  tags: webserver_debian
