@@ -1,2 +1,2 @@
 ---
-webserver_debian_port: "80"
+webserver_debian_port: 80
