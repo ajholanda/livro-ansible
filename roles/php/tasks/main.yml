@@ -1,4 +1,6 @@
 ---
+# A tag never foi adicionada porque o role webserver
+# é carregado em meta/main.yml.
 - name: Importa o role webserver (estaticamente)
   ansible.builtin.import_role:
     name: webserver
