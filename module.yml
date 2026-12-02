@@ -1,6 +1,6 @@
 ---
 - name: Testa o módulo fstab
-  hosts: lab
+  hosts: lab:!windows
 
   tasks:
     - name: Garante que o caminho para montagem exista
