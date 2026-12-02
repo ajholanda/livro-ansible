@@ -1,6 +1,7 @@
 ---
 - name: Exemplo de uso de filtros
-  hosts: lab
+  hosts: lab:!windows
+  become: true
 
   vars:
     power_off_minute: 30
