@@ -7,7 +7,7 @@
       # file: "{{ ansible_facts['os_family'] | lower }}.yml"
   tags: webserver
 
-- name: Atualiza o índice de pacotes do APT  # REPO-ONLY
+- name: Atualiza o índice de pacotes do APT
   ansible.builtin.apt:
     update_cache: true
   when: ansible_facts['os_family'] == 'Debian'
