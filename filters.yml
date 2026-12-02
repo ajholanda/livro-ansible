@@ -17,6 +17,7 @@
         minute: "{{ power_off_minute | mandatory }}"
         user: root
         job: "/sbin/shutdown -h now"
+      become: true
       tags:
        - filter_mandatory
        - never
@@ -29,6 +30,7 @@
         minute: "{{ power_off_minute | mandatory | int }}"
         user: root
         job: "/sbin/shutdown -h now"
+      become: true
       tags:
        - filter_int
        - never
@@ -41,6 +43,7 @@
         minute: "{{ power_off_minute | mandatory | int }}"
         user: root
         job: "/sbin/shutdown -h now"
+      become: true
       tags:
        - filter_default
        - never
