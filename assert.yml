@@ -54,6 +54,7 @@
           ansible.builtin.package:
             name: blender
             state: present
+          when: ansible_facts['system'] == 'Linux'
 
 - name: Valida vários requisitos dos computadores do laboratório
   hosts: lab
