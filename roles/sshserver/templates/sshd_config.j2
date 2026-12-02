@@ -46,7 +46,7 @@ HostKey /etc/ssh/ssh_host_ecdsa_key
 # Don't use ssh as local group to add users because ssh daemon
 # use it to associate group ownership to its processes.
 ####
-{% if sshserver_allow_groups is defined %}
+{% if sshserver_allow_groups | default([]) %}
 AllowGroups{% for group in sshserver_allow_groups %} {{ group }}{% endfor %}
 {% endif %}
 
