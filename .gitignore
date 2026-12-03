@@ -24,6 +24,7 @@ tmp
 ##
 # Em um ambiente de produção, o arquivo com a senha do cofre
 # deve fazer parte da lista de arquivos ignorados pelo Git.
+# Neste repositório ele foi versionado apenas para fins didáticos.
 ##
 # vault.txt
 venv
