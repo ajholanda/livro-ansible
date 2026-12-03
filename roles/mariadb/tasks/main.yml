@@ -16,4 +16,6 @@
     state: present
     login_unix_socket: /run/mysqld/mysqld.sock
     column_case_sensitive: true
+  no_log: true
+  diff: false
   tags: mariadb
