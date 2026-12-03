@@ -858,6 +858,9 @@ ansible-vault create group_vars/dbservers/vault.yml
 Aplica o role que usa as variáveis criptografadas:
 
 ```bash
+# Instalação da coleção `ansible.mariadb`.
+ansible-galaxy collection install ansible.mariadb
+
 ansible-playbook servers.yml --limit dbservers --tags mariadb
 ```
 
