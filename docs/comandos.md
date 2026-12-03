@@ -880,8 +880,12 @@ ansible-vault encrypt \
 	--vault-id prod@prompt \
 	--encrypt-vault-id prod \
 	roles/sssd/templates/sssd.conf.j2
+
+# Restaura a versão em texto simples.
+git checkout roles/sssd/templates/sssd.conf.j2
+
 # Lê a senha a partir de um arquivo.
-$ ansible-vault encrypt \
+ansible-vault encrypt \
 	--vault-id prod@vault-prod.txt \
 	--encrypt-vault-id prod \
 	roles/sssd/templates/sssd.conf.j2
