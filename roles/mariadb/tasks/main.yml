@@ -1,5 +1,5 @@
 ---
-- name: Instala o banco de dados MariaDB e o driver Python PyMySQL  # REPO-ONLY
+- name: Instala o banco de dados MariaDB e o driver Python PyMySQL
   ansible.builtin.package:
     pkg:
       - mariadb-client
