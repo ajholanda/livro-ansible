@@ -1,6 +1,7 @@
 """
 This file defines an Ansible filter that shortens hostnames.
 """
+import re
 class FilterModule:
     """Filter class"""
     def filters(self):
