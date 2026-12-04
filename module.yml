@@ -1,4 +1,5 @@
 ---
+# !windows elimina os hosts do grupo windows da lista de hosts.
 - name: Testa o módulo fstab
   hosts: lab:!windows
 
