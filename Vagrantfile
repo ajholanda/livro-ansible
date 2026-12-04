@@ -62,14 +62,14 @@ vms = {
       'ssh_port' => 2222
   },
 ## Retire os comentários para iniciar a VM com Windows.
-#  'windows'   => {
-#      'memory' => '4096',
-#      'cpus' => 2,
-#      'ip' => "#{TYPE2IP['windows']}",
-#      'box' => 'gusztavvargadr/windows-server',
-#      # Porta de comunicação no host: WinRM (5985), não SSH.
-#      'comm_port' => 2223
-#  }
+  'windows'   => {
+      'memory' => '4096',
+      'cpus' => 2,
+      'ip' => "#{TYPE2IP['windows']}",
+      'box' => 'gusztavvargadr/windows-server',
+      # Porta de comunicação no host: WinRM (5985), não SSH.
+      'comm_port' => 2223
+  }
 }
 
 Vagrant.configure('2') do |config|

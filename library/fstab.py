@@ -146,38 +146,44 @@ def run_module():
         module.fail_json(msg="%s not readable" % (fname))
 
     # 1. Open /etc/fstab file.
-    with open(fname, "r+") as file:
-        path_exists = False
-
+    last_line = False
+    path_exists = False
+    with open(fname, "r") as file:
         # 2. Read each line of the file.
-        for line in file:
+        for line_number, line in enumerate(file, start=1):
+            last_line = line
+            text = line.strip()
+    
             # 3. Ignore empty lines and comments.
-            if not line.strip() or line.startswith('#'):
+            if not text or text.startswith('#'):
                 continue
 
             # 4. Split line into fields.
-            fields = line.split()
-
-            # 5. Check whether the mount point already exists.
-            if fields[1] == path:
-                path_exists = True
-
-                # The desired entry already exists.
-                if fields[:6] == desired_fields:
-                    break
-
+            fields = text.split()
+            if not 4 <= len(fields) <= 6:
                 module.fail_json(
-                    msg=f"conflicting entry for mount point {path}"
+                    msg=f"invalid number of fields in {fname}, line {line_number}"
                 )
 
-        # 6. If the mount point does not exist, add the entry.
-        if not path_exists:
-            result['changed'] = True
+            # 5. Check whether the mount point already exists.
+            if fields[1] != path:
+                continue
 
-            # Write only if the execution is not in check mode.
-            if not module.check_mode:
-                entry = f'{spec} {path} {type} {opts} {dump} {passno}\n'
-                file.write(entry)
+            # The fields dump and passno must be 0 when omitted.
+            fields += ["0"] * (6 - len(fields))
+            if fields != desired_fields:
+                module.fail_json(msg=f"conflicting entry for mount point {path}")
+
+            path_exists = True
+
+    # 6. If the mount point does not exist, add the entry.
+    if not path_exists:
+        result["changed"] = True
+        if not module.check_mode:
+            with open(fname, "a") as file:
+                if last_line and not last_line.endswith("\n"):
+                    file.write("\n")
+                file.write(" ".join(desired_fields) + "\n")
 
     result['msg'] = f'{spec} on {path} type {type} ({opts})'
     module.exit_json(**result)
