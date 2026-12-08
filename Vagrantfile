@@ -42,7 +42,7 @@ vms = {
       'memory' => '2048',
       # Altere para 4 CPUs para instalar o AWX.
       # 'cpus' => 4,
-      'cpus' => 1,
+      'cpus' => 2,
       'ip' => "#{TYPE2IP['ansible']}",
       'box' => 'ubuntu/jammy64',
       'ssh_port' => 2230
