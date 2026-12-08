@@ -39,7 +39,7 @@ vms = {
   'ansible'  => {
       # Altere para 8192 MB para instalar o AWX.
       #'memory' => '8192',
-      'memory' => '1024',
+      'memory' => '2048',
       # Altere para 4 CPUs para instalar o AWX.
       # 'cpus' => 4,
       'cpus' => 1,
