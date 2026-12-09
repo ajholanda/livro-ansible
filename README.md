@@ -94,7 +94,7 @@ As versões dos principais programas, pacotes Python e coleções usados nos exe
 | ----------------------- | -------- |
 | Python                  | 3.10.12  |
 | `ansible-core`          | 2.16.19  |
-| `ansible-lint`          | 26.10.1  |
+| `ansible-lint`          | 26.11.1  |
 | `ansible.posix`         | 2.2.2    |
 | `community.general`     | 11.4.9   |
 | `ansible.mariadb`       | 6.0.2    |

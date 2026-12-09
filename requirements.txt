@@ -1,6 +1,6 @@
 # Ansible
 ansible-core==2.16.19
-ansible-lint==26.10.1
+ansible-lint==26.11.1
 yamllint
 python-debian
 
