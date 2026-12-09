@@ -4,7 +4,7 @@
 - name: Informações dos discos e criação de diretórios
   hosts: localhost
   connection: local
-  become: true
+  become: false
   gather_facts: false
 
   tasks:
