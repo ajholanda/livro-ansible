@@ -1076,11 +1076,21 @@ ansible-playbook assert.yml --tags reqts
 
 ### 11.2 Testes usando o Ansible Molecule
 
+#### Instalação
+
 Instala o Ansible Molecule (e o driver Docker e o Testinfra) no controlador:
 
 ```bash
 ansible-playbook molecule-setup.yml
 ```
+
+Ativação do ambiente virtual:
+
+```bash
+source ~/ansible-venv/bin/activate
+```
+
+#### Configuração
 
 Cria a estrutura inicial de um cenário de teste do Molecule:
 
