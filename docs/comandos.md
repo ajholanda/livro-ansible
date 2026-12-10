@@ -1131,11 +1131,20 @@ Executa todas as fases do ciclo de vida de uma vez:
 molecule test
 ```
 
-Repassa argumentos ao `ansible-playbook` (após `--`) e seleciona um cenário (`-s`):
+##### Execução em várias instâncias
+
+Repassa argumentos ao `ansible-playbook` (após `--`):
 
 ```bash
 molecule test -- --limit ubuntu
-molecule test -s office
+```
+
+##### Seleção de cenário
+
+Seleciona um cenário (`--scenario-name`) para a execução do Molecule:
+
+```bash
+molecule test --scenario-name office
 ```
 
 ---
