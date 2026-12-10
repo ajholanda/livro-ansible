@@ -1144,7 +1144,7 @@ molecule test -- --limit ubuntu
 Seleciona um cenário (`--scenario-name`) para a execução do Molecule:
 
 ```bash
-molecule test --scenario-name office
+molecule test -s office
 ```
 
 ---
