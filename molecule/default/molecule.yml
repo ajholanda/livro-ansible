@@ -2,7 +2,7 @@
 dependency:
   name: galaxy
   options:
-    requirements-file: requirements.yml  # REPO-ONLY
+    requirements-file: requirements.yml
 
 driver:
   name: docker
