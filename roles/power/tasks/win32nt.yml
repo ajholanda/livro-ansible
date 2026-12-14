@@ -9,8 +9,8 @@
 
 - name: Agenda desligamento automático
   community.windows.win_scheduled_task:
-    name: "LabShutdown"
-    description: "Desligamento automático"
+    name: LabShutdown
+    description: Desligamento automático
     actions:
       - path: shutdown.exe
         arguments: "/s /f /t 60"
