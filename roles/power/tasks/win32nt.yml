@@ -1,5 +1,13 @@
 ---
-- name: Agenda desligamento automático diário
+- name: Valida o horário de desligamento
+  ansible.builtin.assert:
+    that:
+      - (power_off_hour | string) is match('^([01]?[0-9]|2[0-3])$')
+      - (power_off_minute | string) is match('^[0-5]?[0-9]$')
+    fail_msg: "Informe uma hora de 0 a 23 e um minuto de 0 a 59."
+  tags: power
+
+- name: Agenda desligamento automático
   community.windows.win_scheduled_task:
     name: "LabShutdown"
     description: "Desligamento automático"
