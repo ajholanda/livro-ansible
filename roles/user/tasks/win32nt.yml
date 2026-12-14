@@ -30,5 +30,6 @@
 - name: Habilita a conta administrativa interna
   ansible.windows.win_user:
     name: "{{ admin_lookup.stdout | trim }}"
+    password: "{{ user_admin_password }}"
     account_disabled: false
   tags: user
