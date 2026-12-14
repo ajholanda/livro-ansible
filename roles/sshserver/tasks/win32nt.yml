@@ -15,7 +15,29 @@
     triggers:
       - type: boot
     username: SYSTEM
-    run_level: highest
     state: present
     enabled: true
   tags: sshserver
+
+# BEGIN REPO-ONLY
+- name: Consulta a tarefa agendada de verificação do firewall SSH
+  community.windows.win_scheduled_task_stat:
+    name: EnsureSSHFirewallRule
+  register: ssh_firewall_task
+  tags: sshserver
+
+- name: Valida a tarefa agendada de verificação do firewall SSH
+  ansible.builtin.assert:
+    that:
+      - ssh_firewall_task.task_exists
+      - ssh_firewall_task.settings.enabled
+      - >-
+        (ssh_firewall_task.triggers
+         | selectattr('type', 'equalto', 'TASK_TRIGGER_BOOT')
+         | selectattr('enabled', 'equalto', true)
+         | list | length) > 0
+    fail_msg: >-
+      A tarefa EnsureSSHFirewallRule não existe, está desabilitada
+      ou não possui um gatilho de inicialização habilitado.
+  tags: sshserver
+# END REPO-ONLY
