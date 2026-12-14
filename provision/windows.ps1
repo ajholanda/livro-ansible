@@ -52,7 +52,7 @@ Remove-Item $secCfg -Force -ErrorAction SilentlyContinue
 
 # 6. Cria/atualiza a conta que o Ansible usa para logar (ansible_user/ansible_password).
 $user = 'Administrador'
-$pass = ConvertTo-SecureString 'segredo' -AsPlainText -Force
+$pass = ConvertTo-SecureString 'WinAdminPassword' -AsPlainText -Force
 if (Get-LocalUser -Name $user -ErrorAction SilentlyContinue) {
     Set-LocalUser -Name $user -Password $pass
 } else {
