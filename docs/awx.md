@@ -1,4 +1,4 @@
-# AWX — Implantação e Desimplantação
+# AWX — Implantação
 
 Este documento descreve como gerenciar o AWX no controlador (`ansible`), usando o [AWX Operator](https://github.com/ansible/awx-operator) sobre um cluster [Minikube](https://minikube.sigs.k8s.io/).
 
