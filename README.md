@@ -1,7 +1,7 @@
 # Automação de Sistemas com Ansible
 
-[![Molecule CI](https://github.com/ajholanda/livro-ansible/actions/workflows/molecule.yml/badge.svg)](https://github.com/ajholanda/livro-ansible/actions/workflows/test.yml)
-[![Licença](https://shields.io)](https://github.com/ajholanda/livro-ansible)
+[![Molecule CI](https://github.com/ajholanda/livro-ansible/actions/workflows/molecule.yml/badge.svg)](https://github.com/ajholanda/livro-ansible/actions/workflows/tests.yml)
+[![Licença](https://shields.io)](https://github.com/ajholanda/livro-ansible/LICENSE)
 
 Este repositório contém recursos de aprendizagem relacionados ao [Ansible](https://www.ansible.com/).
 O [Vagrant](https://www.vagrantup.com/) é usado para criar ambientes do controlador e dos hosts gerenciados.
