@@ -17,6 +17,18 @@
     mode: '0644'
   tags: update
 
+- name: Habilita e inicia os temporizadores do APT
+  ansible.builtin.systemd_service:
+    name: "{{ apt_item }}"
+    enabled: true
+    state: started
+  loop:
+    - apt-daily.timer
+    - apt-daily-upgrade.timer
+  loop_control:
+    loop_var: apt_item
+  tags: update
+
 - name: Personaliza as regras de atualização
   ansible.builtin.blockinfile:
     path: /etc/apt/apt.conf.d/50unattended-upgrades
