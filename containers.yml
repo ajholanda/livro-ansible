@@ -51,7 +51,6 @@
           3462
         # END REPO-ONLY
         docker_postgres_version: "18"
-        docker_postgres_port: 54321
+        docker_postgres_password: "{{ vault_docker_postgres_password }}"
         docker_postgres_volume: /srv/docker/postgres
-        docker_postgres_password: secret
       tags: docker_postgres
