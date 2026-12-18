@@ -1359,7 +1359,8 @@ export AWS_REGION=us-east-1                        # válidos.
 Provisiona uma instância EC2 na AWS:
 
 ```bash
-ansible-playbook aws-ec2_provision.yml
+ansible-playbook aws-ec2_provision.yml \
+    --extra-vars 'aws_ec2_admin_cidr=<ip_saida_controlador>/32'
 ```
 
 Valida o inventário dinâmico da AWS:
