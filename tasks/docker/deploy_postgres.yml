@@ -22,8 +22,18 @@
     restart_policy: unless-stopped
     networks:
       - name: app_network
-    ports:
-      - "{{ docker_postgres_port | default(5432) }}:5432"
+    # BEGIN REPO-ONLY
+    ##
+    # Se houver necessidade de mapeamento da porta do container para
+    # acesso local no host onde o Docker é executado, basta retirar
+    # os comentários da configuração de ports.
+    # docker_postgres_port (padrão: 5432) é a porta a ser mapeada no
+    # host.
+    # A retirada de 127.0.0.1: libera o acesso externo.
+    ##
+    #ports:
+    #  - "127.0.0.1:{{ docker_postgres_port | default(5432) }}:5432"
+    # END REPO-ONLY
     volumes:
       - "{{ docker_postgres_volume }}:/var/lib/postgresql"
     env:
