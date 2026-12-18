@@ -39,6 +39,17 @@
     - name: Implanta o Docker com PostgreSQL
       ansible.builtin.include_tasks: tasks/docker/deploy_postgres.yml
       vars:
+        # BEGIN REPO-ONLY
+        # Senha: postgres
+        # Criptografado com `ansible-vault encrypt_string 'postgres'`.
+        vault_docker_postgres_password: !vault |
+          $ANSIBLE_VAULT;1.1;AES256
+          39393934626636636532656239663365623233626265613731343938386331663564633839313336
+          3831363832343337373034366464623637306463646331340a393066633031386232303563313765
+          66363932333565616131363861376461363534306564323662363161333437353838616238623031
+          3530646533303766390a306566363333666330353039613737323333356430613630646232316465
+          3462
+        # END REPO-ONLY
         docker_postgres_version: "18"
         docker_postgres_port: 54321
         docker_postgres_volume: /srv/docker/postgres
