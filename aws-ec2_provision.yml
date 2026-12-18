@@ -12,8 +12,9 @@
     key_name: web-dev
     aws_security_group: web-sg
     vpc_name: web-vpc
-    # Faixa administrativa autorizada a acessar SSH; ajuste para a sua rede.
-    admin_cidr: "0.0.0.0/0"
+    # Informe aws_ec2_admin_cidr antes de executar o playbook.
+    # Para um único controlador, use seu IPv4 público de saída com /32.
+    admin_cidr: "{{ aws_ec2_admin_cidr }}"
     vpc_cidr_block: "10.0.0.0/16"
     subnet_cidr_block: "10.0.1.0/24"
     subnet_az: "{{ region }}a"
