@@ -176,7 +176,7 @@ Os *links* dos guias de instalação dos programas usados no livro são listados
 
 - Guia de manipulação de chaves públicas para autenticação SSH sem senha. [[English](https://help.ubuntu.com/community/SSH/OpenSSH/Keys)]
 
-### ☑️ Inventário dinâmico
+### Inventário dinâmico
 
 - [Gists com os comandos para gerenciamento de *tokens* do usuário Ansible no Proxmox e inventário dinâmico de consulta](https://gist.github.com/ajholanda/3d7294b6f339165f00a0e66aca14ef01).
 
