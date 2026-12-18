@@ -43,15 +43,16 @@
       POSTGRES_INITDB_ARGS: "{{ docker_postgres_initdb_args | default('') }}"
   tags: docker_postgres
 
-- name: Aguarda o PostgreSQL ficar disponível
+- name: Aguarda o PostgreSQL aceitar conexões TCP
   community.docker.docker_container_exec:
     container: postgres
-    command: >
+    command: >-
       pg_isready
+      -h 127.0.0.1
       -U {{ docker_postgres_user | default('postgres') }}
       -d {{ docker_postgres_db | default('postgres') }}
   register: postgres_ready
-  until: postgres_ready.rc == 0
+  until: (postgres_ready.rc | default(-1)) == 0
   retries: 10
   delay: 3
   changed_when: false
