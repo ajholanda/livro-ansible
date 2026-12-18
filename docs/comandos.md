@@ -1276,6 +1276,18 @@ ansible-playbook servers.yml --limit dbservers
 ansible-playbook servers.yml
 ```
 
+Exibe os valores efetivos do APT e os próximos disparos dos temporizadores
+do serviço `unattended-upgrades`:
+
+```bash
+# Conecta em um servidor.
+ssh web.example.net
+apt-config dump | grep -E '^APT::Periodic::(Update-Package-Lists|Unattended-Upgrade)'
+systemctl list-timers --all apt-daily.timer apt-daily-upgrade.timer
+# Sai do servidor e volta para o controlador.
+exit
+```
+
 ### 15.3 Gerenciamento de desktops e notebooks
 
 Instala roles do Galaxy, forçando a reinstalação com `--force`:
