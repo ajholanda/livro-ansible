@@ -18,6 +18,7 @@
     profiles:
       - domain
       - private
+    remoteip: "{{ remotedesktop_admin_cidr | mandatory }}"  # Definido em group_vars/windows.yml
     enabled: true
     state: present
   tags: remotedesktop
