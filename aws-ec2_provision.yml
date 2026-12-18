@@ -25,6 +25,23 @@
       profile: "{{ aws_profile }}"
       region: "{{ region }}"
 
+  # BEGIN REPO-ONLY
+  pre_tasks:
+    - name: Valida a faixa de origem autorizada para SSH
+      ansible.builtin.assert:
+        that:
+          - >-
+            (aws_ec2_admin_cidr | default('') | string) is match(
+              '^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])[.]){3}'
+              ~ '(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])'
+              ~ '/(?:[1-9]|[12][0-9]|3[0-2])$'
+            )
+        fail_msg: >-
+          Informe em aws_ec2_admin_cidr a faixa IPv4 autorizada para SSH.
+          Para um único controlador, use o endereço IPv4 público
+          de saída com o prefixo /32.
+    # END REPO-ONLY
+
   tasks:
     - name: Cria uma VPC (Virtual Private Cloud)
       amazon.aws.ec2_vpc_net:
